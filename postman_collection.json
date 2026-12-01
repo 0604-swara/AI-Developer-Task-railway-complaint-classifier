@@ -1,0 +1,133 @@
+{
+  "info": {
+    "_postman_id": "79e7a5bf-cfc1-4dba-a445-07efbf81385b",
+    "name": "railway complaint classifier api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58793294",
+    "_collection_link": "https://go.postman.co/collection/58793294-79e7a5bf-cfc1-4dba-a445-07efbf81385b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Single request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"complaint_id\": \"CMP-301\",\r\n  \"text\": \"The air conditioner in coach B2 is not working properly.\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/classify-complaint",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "classify-complaint"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"complaint_id\": \"CMP-305\",\r\n  \"text\": \"Bad.\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/classify-complaint",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "classify-complaint"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Batch request",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "[\r\n  {\r\n    \"complaint_id\": \"CMP-302\",\r\n    \"text\": \"The washroom in coach S3 is dirty and has no water.\"\r\n  },\r\n  {\r\n    \"complaint_id\": \"CMP-303\",\r\n    \"text\": \"My train is delayed by four hours.\"\r\n  },\r\n  {\r\n    \"complaint_id\": \"CMP-304\",\r\n    \"text\": \"The pantry staff charged more than the printed price.\"\r\n  }\r\n]",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/v1/classify-complaint/batch",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "v1",
+            "classify-complaint",
+            "batch"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
