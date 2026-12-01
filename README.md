@@ -145,7 +145,7 @@ Each log contains:
 
 **MongoDB Log Screenshot**
 
-![MongoDB API logs](screenshots/5.%20MongoDB%20api_logs.PNG.PNG)
+![MongoDB API logs](screenshots/5.%20MongoDB%20api_logs.PNG)
 
 ## 4. Public AI Tool Conversation Links
 
