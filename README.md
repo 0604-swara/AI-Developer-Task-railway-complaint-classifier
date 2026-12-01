@@ -10,8 +10,8 @@
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/hari-logicgo/AI-Developer-Technical-Task.git
-cd AI-Developer-Technical-Task
+git clone https://github.com/0604-swara/AI-Developer-Task-railway-complaint-classifier.git
+cd AI-Developer-Task-railway-complaint-classifier
 ```
 
 ### Create and Activate Virtual Environment
@@ -49,6 +49,8 @@ Ensure MongoDB Community Server is running.
 python train.py
 ```
 
+The trained model will be saved in `models/complaint_classifier.joblib`.
+
 ### Run the API
 
 ```bash
@@ -66,7 +68,7 @@ Swagger Documentation: `http://127.0.0.1:8000/docs`
 The project uses a **TF-IDF Vectorizer with Logistic Regression** for supervised text classification.
 
 - TF-IDF converts complaint text into numerical features.
-- Unigrams and bigrams are used to capture individual words and word combinations.
+- Unigrams and bigrams capture individual words and word combinations.
 - English stop words are removed.
 - Logistic Regression predicts the most suitable department.
 - `predict_proba()` generates scores for all six departments.
@@ -106,17 +108,47 @@ The exported Postman collection is included in the project as:
 
 `postman_collection.json`
 
+### Postman Execution Screenshots
+
+**Single Complaint Classification**
+
+![Single complaint API testing](screenshots/1.%20Single%20request%20api%20testing.PNG)
+
+**Batch Complaint Classification**
+
+![Batch complaint API testing](screenshots/3.%20Batch%20request%20api%20testing.PNG)
+
+**Invalid Complaint Input (HTTP 400)**
+
+![Invalid complaint API testing](screenshots/2.%20Invalid%20request%20api%20testing.PNG)
+
+**Swagger API Documentation**
+
+![Swagger API documentation](screenshots/4.%20Swagger%20api%20testing.PNG)
+
+### MongoDB API Logs
+
 MongoDB stores API request and response details in:
 
 - Database: `railway_complaints`
 - Collection: `api_logs`
 
-Each log contains the endpoint, HTTP method, client IP, request payload, response payload, status code, response time, and timestamp.
+Each log contains:
+- Endpoint
+- HTTP method
+- Client IP
+- Request payload
+- Response payload
+- Status code
+- Response time
+- Timestamp
+
+**MongoDB Log Screenshot**
+
+![MongoDB API logs](screenshots/5.%20MongoDB%20api_logs.PNG.PNG)
 
 ## 4. Public AI Tool Conversation Links
 
-The following public conversation links document the AI assistance used during development:
+The following public conversation link documents the AI assistance used during development:
 
-- ChatGPT conversation 1: https://chatgpt.com/share/6b0e7ab4-f7e4-83ec-aa75-4624246531db
-
-
+- ChatGPT: https://chatgpt.com/share/6b0e7ab4-f7e4-83ec-aa75-4624246531db
